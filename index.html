@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GE-3 UX Design Assessment - UTAS Ibra</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        :root {
+            --oman-maroon: #800000;
+            --oman-gold: #D4AF37;
+            --oman-grey: #f4f4f4;
+            --ielts-red: #dc2626;
+        }
+        
+        /* Security Controls */
+        body {
+            background-color: var(--oman-grey);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            user-select: none; 
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+        }
+        
+        .main-container {
+            max-width: 950px;
+            margin: 2rem auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            overflow: hidden;
+            border-top: 10px solid var(--oman-maroon);
+        }
+
+        .header {
+            background: var(--oman-maroon);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .nav-tabs {
+            display: flex;
+            background: #f1f1f1;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 1.2rem;
+            border: none;
+            background: none;
+            cursor: pointer;
+            font-weight: 700;
+            color: #555;
+            transition: 0.2s;
+        }
+
+        .tab-btn.active {
+            background: white;
+            color: var(--oman-maroon);
+            border-bottom: 4px solid var(--oman-gold);
+        }
+
+        .content-panel {
+            display: none;
+            padding: 2.5rem;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+
+        .content-panel.active { display: block; }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        .instruction-box {
+            background: #fffdf5;
+            border-left: 5px solid var(--oman-gold);
+            padding: 1rem;
+            margin-bottom: 2rem;
+            font-style: italic;
+            font-size: 0.95rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+            vertical-align: middle;
+        }
+
+        th { background-color: #f9f9f9; font-weight: bold; }
+
+        input[type="text"] {
+            border: none;
+            border-bottom: 2px solid #ccc;
+            padding: 4px 8px;
+            outline: none;
+            font-weight: bold;
+            color: var(--oman-maroon);
+            background: transparent;
+            width: 100%;
+        }
+
+        input[type="text"]:focus {
+            border-color: var(--oman-maroon);
+        }
+
+        .mcq-label {
+            display: flex;
+            align-items: center;
+            padding: 0.75rem 1rem;
+            border: 1px solid #eee;
+            border-radius: 8px;
+            margin-bottom: 0.5rem;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .mcq-label:hover { background: #fafafa; }
+        .mcq-label input { margin-right: 12px; accent-color: var(--oman-maroon); }
+
+        .tf-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            border-bottom: 1px dashed #ddd;
+        }
+
+        select {
+            padding: 5px;
+            border-radius: 4px;
+            border: 1px solid #ccc;
+            outline: none;
+        }
+
+        /* Results Display Card */
+        #final-results-card {
+            display: none;
+            background: #fff;
+            padding: 3rem;
+            text-align: center;
+            border-bottom: 5px solid var(--oman-gold);
+            animation: slideDown 0.5s ease-out;
+        }
+
+        @keyframes slideDown { from { transform: translateY(-20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+        .score-circle {
+            width: 200px;
+            height: 200px;
+            border: 12px solid var(--ielts-red);
+            border-radius: 50%;
+            display: inline-flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            margin: 2rem auto;
+            color: var(--ielts-red);
+            font-weight: 900;
+            font-size: 2.8rem;
+            box-shadow: 0 10px 25px rgba(220, 38, 38, 0.2);
+            background-color: #fff;
+        }
+
+        .band-display {
+            font-size: 5rem;
+            font-weight: 900;
+            color: var(--oman-maroon);
+            line-height: 1;
+        }
+
+        .submit-btn {
+            background-color: var(--oman-maroon);
+            color: white;
+            padding: 1rem 4rem;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.2rem;
+            transition: 0.3s;
+            margin-top: 2rem;
+        }
+
+        .submit-btn:hover {
+            transform: scale(1.05);
+            background-color: #600000;
+        }
+        
+        .inline-input { width: 140px !important; display: inline-block; }
+        .q-row { margin-bottom: 1.5rem; line-height: 1.8; font-size: 1.1rem; }
+    </style>
+</head>
+<body oncontextmenu="return false;" oncopy="return false;" onpaste="return false;" oncut="return false;" onselectstart="return false;">
+
+    <div class="main-container">
+        <!-- Banner -->
+        <div class="header">
+            <div class="text-5xl mb-3">🇴🇲</div>
+            <h1 class="text-2xl font-bold tracking-widest uppercase">GE-3 Listening Assessment</h1>
+            <p class="opacity-80">General Foundation Program - Preparatory Studies Center</p>
+            <p class="mt-4 font-bold text-gold" style="color: var(--oman-gold);">Muhammad Shahzad_UTAS_Ibra _ 2025-2026</p>
+        </div>
+
+        <!-- Results Card -->
+        <div id="final-results-card">
+            <h2 class="text-3xl font-bold text-gray-800 mb-2">Assessment Complete</h2>
+            <div class="score-circle">
+                <span id="circle-score">0 / 25</span>
+            </div>
+            <div class="text-xl font-semibold mt-6 text-gray-700 uppercase tracking-widest">Estimated IELTS Band</div>
+            <div class="band-display" id="band-text">0.0</div>
+            <p class="text-gray-500 my-6 italic">Answers are hidden to ensure test integrity.</p>
+            <button onclick="location.reload()" class="bg-gray-100 px-8 py-3 rounded-lg font-bold text-gray-600 hover:bg-gray-200 transition">Restart Test</button>
+        </div>
+
+        <!-- Navigation Tabs -->
+        <div id="nav-container" class="nav-tabs">
+            <button class="tab-btn active" onclick="openPart(0)">SECTION 1</button>
+            <button class="tab-btn" onclick="openPart(1)">SECTION 2</button>
+            <button class="tab-btn" onclick="openPart(2)">SECTION 3</button>
+        </div>
+
+        <form id="exam-form">
+            <!-- SECTION 1 -->
+            <div id="part-0" class="content-panel active">
+                <h2 class="text-xl font-bold mb-4" style="color: var(--oman-maroon);">Section 1: User Experience Design Dialogue</h2>
+                <div class="instruction-box">Questions 1 to 3: Choose the correct letter, A, B or C.</div>
+                
+                <div class="space-y-6">
+                    <div class="q-row">
+                        <p class="font-bold">1. Why did the student go to see the Teaching Assistant (TA)?</p>
+                        <label class="mcq-label"><input type="radio" name="q1" value="A"> A. To change his major to design.</label>
+                        <label class="mcq-label"><input type="radio" name="q1" value="B"> B. To get help with an assignment.</label>
+                        <label class="mcq-label"><input type="radio" name="q1" value="C"> C. To ask for a higher grade.</label>
+                    </div>
+                    <div class="q-row">
+                        <p class="font-bold">2. Why didn't the student know about the steps of the design process?</p>
+                        <label class="mcq-label"><input type="radio" name="q2" value="A"> A. He missed the first class.</label>
+                        <label class="mcq-label"><input type="radio" name="q2" value="B"> B. He forgot to take notes.</label>
+                        <label class="mcq-label"><input type="radio" name="q2" value="C"> C. He lost his textbook.</label>
+                    </div>
+                    <div class="q-row">
+                        <p class="font-bold">3. What specific problem does the TA have with his tablet?</p>
+                        <label class="mcq-label"><input type="radio" name="q3" value="A"> A. The screen is broken.</label>
+                        <label class="mcq-label"><input type="radio" name="q3" value="B"> B. It does not connect to the Internet.</label>
+                        <label class="mcq-label"><input type="radio" name="q3" value="C"> C. He has to select the Japanese language for every search.</label>
+                    </div>
+                </div>
+
+                <h3 class="font-bold text-maroon mt-8 mb-2">Questions 4 to 6</h3>
+                <div class="instruction-box">Write NO MORE THAN ONE WORD AND/OR A NUMBER.</div>
+                <div class="q-row">4. What is the course number for User Experience Design? <input type="text" id="q4" class="inline-input"></div>
+                <div class="q-row">5. What is the last name of the professor for this course? <input type="text" id="q5" class="inline-input"></div>
+                <div class="q-row">6. According to the TA, the first step in the design process is to identify the <input type="text" id="q6" class="inline-input">.</div>
+
+                <h3 class="font-bold text-maroon mt-8 mb-2">Questions 7 to 9</h3>
+                <div class="instruction-box">Write TRUE (T) or FALSE (F).</div>
+                <div class="space-y-4">
+                    <div class="tf-row"><span>7. The student has been using a very sophisticated design process.</span><select id="q7"><option value="">-</option><option value="T">T</option><option value="F">F</option></select></div>
+                    <div class="tf-row"><span>8. The overall objective is to solve a UX problem and enhance satisfaction.</span><select id="q8"><option value="">-</option><option value="T">T</option><option value="F">F</option></select></div>
+                    <div class="tf-row"><span>9. The TA believes the tablet issue is a major UX issue.</span><select id="q9"><option value="">-</option><option value="T">T</option><option value="F">F</option></select></div>
+                </div>
+            </div>
+
+            <!-- SECTION 2 -->
+            <div id="part-1" class="content-panel">
+                <h2 class="text-xl font-bold mb-4" style="color: var(--oman-maroon);">Section 2: Design Process Steps</h2>
+                <div class="instruction-box">Questions 10 – 15: Write NO MORE THAN TWO WORDS OR A NUMBER.</div>
+                
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Description</th>
+                            <th>Answer</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Focus on a specific ____________ to solve</td><td>10. <input type="text" id="q10"></td></tr>
+                        <tr><td>Explore ways to solve it and ____________ solutions</td><td>11. <input type="text" id="q11"></td></tr>
+                        <tr><td>Draw some ____________ to show how design solves it</td><td>12. <input type="text" id="q12"></td></tr>
+                        <tr><td>Create a simple ____________ that users can test</td><td>13. <input type="text" id="q13"></td></tr>
+                        <tr><td>You need to get ____________ from the people testing it</td><td>14. <input type="text" id="q14"></td></tr>
+                        <tr><td>Make some ____________ in order to improve design</td><td>15. <input type="text" id="q15"></td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- SECTION 3 -->
+            <div id="part-2" class="content-panel">
+                <h2 class="text-xl font-bold mb-4" style="color: var(--oman-maroon);">Section 3: Project Redesign & Summary</h2>
+                <div class="instruction-box">Questions 16 to 18: Write TRUE (T) or FALSE (F).</div>
+                <div class="space-y-4">
+                    <div class="tf-row"><span>16. If feedback is amazing, you might decide the design is finished.</span><select id="q16"><option value="">-</option><option value="T">T</option><option value="F">F</option></select></div>
+                    <div class="tf-row"><span>17. The student feels the TA's advice is not very helpful.</span><select id="q17"><option value="">-</option><option value="T">T</option><option value="F">F</option></select></div>
+                    <div class="tf-row"><span>18. The TA is available for office hours on Friday.</span><select id="q18"><option value="">-</option><option value="T">T</option><option value="F">F</option></select></div>
+                </div>
+
+                <h3 class="font-bold text-maroon mt-8 mb-2">Questions 19 to 20</h3>
+                <div class="instruction-box">Write NO MORE THAN TWO WORDS.</div>
+                <div class="q-row">19. What is the stage called when you make changes to improve your design? <input type="text" id="q19" class="inline-input"></div>
+                <div class="q-row">20. What might you need to do if the design is not good enough after the test? <input type="text" id="q20" class="inline-input"></div>
+
+                <h3 class="font-bold text-maroon mt-8 mb-2">Note Completion (Questions 21–25)</h3>
+                <div class="instruction-box">Write NO MORE THAN ONE WORD for each answer.</div>
+                <div class="bg-gray-50 p-6 rounded border leading-loose italic">
+                    A student is meeting a TA for help with a UX Design (21) <input type="text" id="q21" class="inline-input">. The student missed the first (22) <input type="text" id="q22" class="inline-input">, so he does not know how to start. The TA explains the design process. First, identify a specific problem. Second, explore ways to (23) <input type="text" id="q23" class="inline-input"> it. Third, select an idea and draw diagrams. After creating a design, it is important to test it and get feedback from the (24) <input type="text" id="q24" class="inline-input">. Finally, make changes to (25) <input type="text" id="q25" class="inline-input"> the design during the redesign stage.
+                </div>
+
+                <div class="text-center mt-12">
+                    <button type="button" onclick="submitExam()" class="submit-btn uppercase tracking-widest">Finish & Submit Assessment</button>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        // Security logic
+        document.onkeydown = function(e) {
+            if (e.keyCode == 123 || (e.ctrlKey && (e.keyCode == 67 || e.keyCode == 86 || e.keyCode == 85 || e.keyCode == 73 || e.keyCode == 83 || e.keyCode == 65))) {
+                return false;
+            }
+        };
+
+        function openPart(idx) {
+            document.querySelectorAll('.content-panel').forEach((p, i) => p.classList.toggle('active', i === idx));
+            document.querySelectorAll('.tab-btn').forEach((b, i) => b.classList.toggle('active', i === idx));
+            window.scrollTo(0,0);
+        }
+
+        const key = {
+            q1: "B", q2: "A", q3: "C",
+            q4: "201", q5: "James", q6: "problem",
+            q7: "F", q8: "T", q9: "T",
+            q10: "problem", q11: "brainstorm", q12: "diagrams", q13: "prototype", q14: "feedback", q15: "changes",
+            q16: "T", q17: "F", q18: "T",
+            q19: "redesign", q20: "redesign",
+            21: "assignment", 22: "class", 23: "solve", 24: "users", 25: "improve"
+        };
+
+        function calculateBand(s) {
+            if (s >= 24) return "9.0"; if (s >= 22) return "8.5"; if (s >= 20) return "8.0";
+            if (s >= 18) return "7.5"; if (s >= 16) return "7.0"; if (s >= 14) return "6.5";
+            if (s >= 12) return "6.0"; if (s >= 10) return "5.5"; if (s >= 8) return "5.0";
+            return "4.5";
+        }
+
+        function submitExam() {
+            let empty = 0;
+            for(let i=1; i<=25; i++) {
+                const el = document.getElementById('q'+i) || document.querySelector(`input[name="q${i}"]:checked`);
+                if (!el || (el.tagName === 'INPUT' && el.value.trim() === "")) empty++;
+            }
+
+            if(!confirm(empty > 0 ? `You have ${empty} unanswered questions. Submit anyway?` : "Ready for final submission?")) return;
+
+            let score = 0;
+            for(let i=1; i<=25; i++) {
+                let userVal = "";
+                const el = document.getElementById('q'+i);
+                const radio = document.querySelector(`input[name="q${i}"]:checked`);
+
+                if(radio) userVal = radio.value;
+                else if(el) userVal = el.value.trim().toLowerCase();
+
+                const correct = String(key[i] || key['q'+i]).toLowerCase();
+                
+                if(userVal === correct || (correct.length > 2 && userVal.includes(correct))) score++;
+            }
+            
+            // UI Hide
+            document.getElementById('exam-form').style.display = 'none';
+            document.getElementById('nav-container').style.display = 'none';
+            
+            // Show Circle Score
+            document.getElementById('circle-score').innerText = `${score} / 25`;
+            document.getElementById('band-text').innerText = calculateBand(score);
+            document.getElementById('final-results-card').style.display = 'block';
+            
+            window.scrollTo(0,0);
+        }
+    </script>
+</body>
+</html>
